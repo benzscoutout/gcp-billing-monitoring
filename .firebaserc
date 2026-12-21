@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "scoutout-mang-prod"
+  },
+  "targets": {
+    "scoutout-mang-prod": {
+      "hosting": {
+        "billing": [
+          "scoutout-billing-monitor"
+        ]
+      }
+    }
+  }
+}

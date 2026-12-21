@@ -1,0 +1,826 @@
+{
+  "period_label": "19 Nov – 19 Dec 2026 (KTC Statement) & Dec 1–20 Live",
+  "default_fx": 34.72,
+  "dec_live_projects": [
+    {
+      "billing_account_name": "PhoneNow",
+      "project_name": "Phonenow-prod",
+      "project_id": "phonenow-prod",
+      "currency": "USD",
+      "net_cost": 1293.42
+    },
+    {
+      "billing_account_name": "Phonenow-Incover",
+      "project_name": "phonesure-fix-prod",
+      "project_id": "phonesure-fix-prod",
+      "currency": "THB",
+      "net_cost": 9911.08
+    },
+    {
+      "billing_account_name": "PhoneNow",
+      "project_name": "AI-Agency",
+      "project_id": "ai-agency-d5cf5",
+      "currency": "USD",
+      "net_cost": 224.27
+    },
+    {
+      "billing_account_name": "PhoneNow",
+      "project_name": "PhoneNow-Test",
+      "project_id": "phonenow-test-3641e",
+      "currency": "USD",
+      "net_cost": 149.19
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "project_name": "AI-Agency-Test",
+      "project_id": "ai-agency-test-3844f",
+      "currency": "USD",
+      "net_cost": 148.52
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "project_name": "ScoutOut-Mang-Prod",
+      "project_id": "scoutout-mang-prod",
+      "currency": "USD",
+      "net_cost": 98.75
+    },
+    {
+      "billing_account_name": "hr9 project",
+      "project_name": "hr9-v2-test",
+      "project_id": "hr9-v2-test",
+      "currency": "THB",
+      "net_cost": 1685.94
+    },
+    {
+      "billing_account_name": "ScoutOut Partners Project",
+      "project_name": "Reeracoen-Test",
+      "project_id": "reeracoen-test",
+      "currency": "THB",
+      "net_cost": 1005.01
+    },
+    {
+      "billing_account_name": "ScoutOut-CPF",
+      "project_name": "CPF-Chatbot-PROD",
+      "project_id": "cpf-chatbot-prod",
+      "currency": "THB",
+      "net_cost": 829.22
+    },
+    {
+      "billing_account_name": "PhoneNow",
+      "project_name": "phonesure-test",
+      "project_id": "phonesure-test",
+      "currency": "USD",
+      "net_cost": 23.05
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "project_name": "GSB-Project-PROD",
+      "project_id": "gsb-project-prod",
+      "currency": "THB",
+      "net_cost": 797.8
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "project_name": "ScoutOut-Flunkey",
+      "project_id": "scoutout-flunkey",
+      "currency": "USD",
+      "net_cost": 20.46
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "project_name": "starbucks-production",
+      "project_id": "starbuck-production-595ce",
+      "currency": "THB",
+      "net_cost": 346.19
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "project_name": "ScoutOut-Mang-Test",
+      "project_id": "scoutout-mang-test-e17bf",
+      "currency": "USD",
+      "net_cost": 9.39
+    },
+    {
+      "billing_account_name": "ScoutOut-Reeracoen",
+      "project_name": "Reeracoen-Prod",
+      "project_id": "reeracoen-prod",
+      "currency": "THB",
+      "net_cost": 287.52
+    },
+    {
+      "billing_account_name": "ScoutOut-CPF",
+      "project_name": "CPF-Chatbot-Test",
+      "project_id": "cpf-chatbot-test",
+      "currency": "THB",
+      "net_cost": 238.17
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "project_name": "Dentistry",
+      "project_id": "dentistry-f20ac",
+      "currency": "USD",
+      "net_cost": 2.48
+    },
+    {
+      "billing_account_name": "ScoutOut-CRC-Projects",
+      "project_name": "CRC Recruit - Prod",
+      "project_id": "crc-recruit",
+      "currency": "THB",
+      "net_cost": 22.05
+    },
+    {
+      "billing_account_name": "ScoutOut-CRC-Projects",
+      "project_name": "Test CRC",
+      "project_id": "test-crc-45839",
+      "currency": "THB",
+      "net_cost": 15.36
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "project_name": "Starbucks-Test",
+      "project_id": "starbucks-test-47f48",
+      "currency": "USD",
+      "net_cost": 0.21
+    },
+    {
+      "billing_account_name": "ScoutOut-Main",
+      "project_name": "scoutout-domain-host",
+      "project_id": "scoutout-domain-host",
+      "currency": "USD",
+      "net_cost": 0.14
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "project_name": "ScoutOut-JobNOW-MiniPro-Test",
+      "project_id": "scoutout-miniprofile-test",
+      "currency": "USD",
+      "net_cost": 0.09
+    },
+    {
+      "billing_account_name": "ScoutOut-JobNOW",
+      "project_name": "ScoutOut-JobNOW-MiniPro-Prod",
+      "project_id": "scoutout-jobnow-chatbot-spdhxm",
+      "currency": "USD",
+      "net_cost": 0.04
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "project_name": "JobNow Chatbot",
+      "project_id": "jobnow-chatbot",
+      "currency": "USD",
+      "net_cost": 0.04
+    },
+    {
+      "billing_account_name": "hr9 project",
+      "project_name": "Jobhack-v2",
+      "project_id": "jobhack-v2",
+      "currency": "THB",
+      "net_cost": 0.12
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "project_name": "line-horoscope",
+      "project_id": "line-horoscope",
+      "currency": "THB",
+      "net_cost": 0.06
+    }
+  ],
+  "billing_account_summary": [
+    {
+      "billing_account_name": "PhoneNow",
+      "billing_account_id": "01F02A-15DF13-588D17",
+      "currency": "USD",
+      "active_projects": 5,
+      "dec_live_orig": 1689.93,
+      "dec_forecast_orig": 2954.99
+    },
+    {
+      "billing_account_name": "Phonenow-Incover",
+      "billing_account_id": "01B626-51FF58-C625F8",
+      "currency": "THB",
+      "active_projects": 1,
+      "dec_live_orig": 9911.08,
+      "dec_forecast_orig": 30107.66
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "currency": "USD",
+      "active_projects": 10,
+      "dec_live_orig": 279.94,
+      "dec_forecast_orig": null
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "billing_account_id": "011C29-A633B9-8DEEFC",
+      "currency": "THB",
+      "active_projects": 4,
+      "dec_live_orig": 1144.06,
+      "dec_forecast_orig": null
+    },
+    {
+      "billing_account_name": "ScoutOut-CPF",
+      "billing_account_id": "016442-A8A901-DB2FDE",
+      "currency": "THB",
+      "active_projects": 2,
+      "dec_live_orig": 1067.39,
+      "dec_forecast_orig": 1787.11
+    },
+    {
+      "billing_account_name": "Unmatched",
+      "billing_account_id": "-",
+      "currency": "USD",
+      "active_projects": 0,
+      "dec_live_orig": 0,
+      "dec_forecast_orig": null
+    },
+    {
+      "billing_account_name": "ScoutOut Partners Project",
+      "billing_account_id": "01A37E-F0689D-564090",
+      "currency": "THB",
+      "active_projects": 1,
+      "dec_live_orig": 1005.01,
+      "dec_forecast_orig": 1288.34
+    },
+    {
+      "billing_account_name": "ScoutOut-Reeracoen",
+      "billing_account_id": "01E22D-9B80F4-36865D",
+      "currency": "THB",
+      "active_projects": 1,
+      "dec_live_orig": 287.52,
+      "dec_forecast_orig": 462.34
+    },
+    {
+      "billing_account_name": "hr9 project",
+      "billing_account_id": "01748A-BC7EAA-C9722D",
+      "currency": "THB",
+      "active_projects": 2,
+      "dec_live_orig": 1686.06,
+      "dec_forecast_orig": 2709.53
+    },
+    {
+      "billing_account_name": "ScoutOut-CRC-Projects",
+      "billing_account_id": "0167FF-EA372B-E4ACDD",
+      "currency": "THB",
+      "active_projects": 2,
+      "dec_live_orig": 37.41,
+      "dec_forecast_orig": null
+    },
+    {
+      "billing_account_name": "ScoutOut-Main",
+      "billing_account_id": "015E33-392022-DB419D",
+      "currency": "USD",
+      "active_projects": 5,
+      "dec_live_orig": 0.14,
+      "dec_forecast_orig": 0.22
+    },
+    {
+      "billing_account_name": "ScoutOut-JobNOW",
+      "billing_account_id": "01CA27-071FEF-A90B65",
+      "currency": "USD",
+      "active_projects": 1,
+      "dec_live_orig": 0.04,
+      "dec_forecast_orig": 0.06
+    },
+    {
+      "billing_account_name": "ScoutOut Talent Search",
+      "billing_account_id": "015983-2A53C5-DBFD60",
+      "currency": "THB",
+      "active_projects": 1,
+      "dec_live_orig": 0.0,
+      "dec_forecast_orig": 0.0
+    }
+  ],
+  "ktc_gcp": [
+    {
+      "billing_account_name": "PhoneNow",
+      "billing_account_id": "01F02A-15DF13-588D17",
+      "project_name": "Phonenow-prod",
+      "project_id": "phonenow-prod",
+      "currency": "USD",
+      "billed_orig": 1947.36,
+      "fx_rate": 34.7208,
+      "ktc_thb": 67613.9,
+      "dec_live_orig": 1293.42,
+      "notes": "Inv 5764131860 (Nov 2026); excl. Inv 5767409353 ($95.33) not yet charged"
+    },
+    {
+      "billing_account_name": "PhoneNow",
+      "billing_account_id": "01F02A-15DF13-588D17",
+      "project_name": "phonesure-test",
+      "project_id": "phonesure-test",
+      "currency": "USD",
+      "billed_orig": 421.69,
+      "fx_rate": 34.7208,
+      "ktc_thb": 14641.42,
+      "dec_live_orig": 23.05,
+      "notes": "Inv 5764131860 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "Phonenow-Incover",
+      "billing_account_id": "01B626-51FF58-C625F8",
+      "project_name": "phonesure-fix-prod (Dec Threshold)",
+      "project_id": "phonesure-fix-prod",
+      "currency": "THB",
+      "billed_orig": 10000.0,
+      "fx_rate": 1.0,
+      "ktc_thb": 10000.0,
+      "dec_live_orig": 9911.08,
+      "notes": "KTC 4XXQXL (18/12) auto-threshold charge for Dec 2026 spend (forecast ฿30,108)"
+    },
+    {
+      "billing_account_name": "PhoneNow",
+      "billing_account_id": "01F02A-15DF13-588D17",
+      "project_name": "AI-Agency",
+      "project_id": "ai-agency-d5cf5",
+      "currency": "USD",
+      "billed_orig": 248.42,
+      "fx_rate": 34.7208,
+      "ktc_thb": 8625.34,
+      "dec_live_orig": 224.27,
+      "notes": "Inv 5764131860 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "Phonenow-Incover",
+      "billing_account_id": "01B626-51FF58-C625F8",
+      "project_name": "phonesure-fix-prod (Nov Balance)",
+      "project_id": "phonesure-fix-prod",
+      "currency": "THB",
+      "billed_orig": 7979.96,
+      "fx_rate": 1.0,
+      "ktc_thb": 7979.96,
+      "dec_live_orig": null,
+      "notes": "KTC JD9HR8 (02/12) Nov Inv 5770874669 total ฿12,979.96 less ฿5,000 paid earlier"
+    },
+    {
+      "billing_account_name": "PhoneNow",
+      "billing_account_id": "01F02A-15DF13-588D17",
+      "project_name": "PhoneNow-Test",
+      "project_id": "phonenow-test-3641e",
+      "currency": "USD",
+      "billed_orig": 175.79,
+      "fx_rate": 34.7208,
+      "ktc_thb": 6103.57,
+      "dec_live_orig": 149.19,
+      "notes": "Inv 5764131860 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "ScoutOut-Mang-Prod",
+      "project_id": "scoutout-mang-prod",
+      "currency": "USD",
+      "billed_orig": 154.11,
+      "fx_rate": 34.7208,
+      "ktc_thb": 5350.83,
+      "dec_live_orig": 98.75,
+      "notes": "Inv 5770541582 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "AI-Agency-Test",
+      "project_id": "ai-agency-test-3844f",
+      "currency": "USD",
+      "billed_orig": 112.18,
+      "fx_rate": 34.7208,
+      "ktc_thb": 3894.98,
+      "dec_live_orig": 148.52,
+      "notes": "Inv 5770541582 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "[Account Prepay / AI Studio Credits]",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 85.0,
+      "fx_rate": 34.7388,
+      "ktc_thb": 2952.8,
+      "dec_live_orig": null,
+      "notes": "5 prepay/adjustment charges: $20 (30/11), $50 (01/12), $5×3 (09,11,14/12)"
+    },
+    {
+      "billing_account_name": "Unmatched (External Account)",
+      "billing_account_id": "Not in benz@scoutout.net",
+      "project_name": "[Unmatched Google Cloud $25 × 2]",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 50.0,
+      "fx_rate": 34.8128,
+      "ktc_thb": 1740.64,
+      "dec_live_orig": null,
+      "notes": "KTC XQ9VWG (26/11, $25) & LGSw47 (04/12, $25) — check other Google accounts"
+    },
+    {
+      "billing_account_name": "ScoutOut-CPF",
+      "billing_account_id": "016442-A8A901-DB2FDE",
+      "project_name": "CPF-Chatbot-PROD",
+      "project_id": "cpf-chatbot-prod",
+      "currency": "THB",
+      "billed_orig": 1363.84,
+      "fx_rate": 1.0,
+      "ktc_thb": 1363.84,
+      "dec_live_orig": 829.22,
+      "notes": "Inv 5767345726 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "billing_account_id": "011C29-A633B9-8DEEFC",
+      "project_name": "GSB-Project-PROD",
+      "project_id": "gsb-project-prod",
+      "currency": "THB",
+      "billed_orig": 1325.88,
+      "fx_rate": 1.0,
+      "ktc_thb": 1325.88,
+      "dec_live_orig": 797.8,
+      "notes": "Inv 5771598757 (Nov 2026, incl. VAT 7%)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "ScoutOut-Flunkey",
+      "project_id": "scoutout-flunkey",
+      "currency": "USD",
+      "billed_orig": 31.8,
+      "fx_rate": 34.7208,
+      "ktc_thb": 1104.12,
+      "dec_live_orig": 20.46,
+      "notes": "Inv 5770541582 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut Partners Project",
+      "billing_account_id": "01A37E-F0689D-564090",
+      "project_name": "Reeracoen-Test",
+      "project_id": "reeracoen-test",
+      "currency": "THB",
+      "billed_orig": 857.23,
+      "fx_rate": 1.0,
+      "ktc_thb": 857.23,
+      "dec_live_orig": 1005.01,
+      "notes": "Inv 5764786594 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "billing_account_id": "011C29-A633B9-8DEEFC",
+      "project_name": "[Account Prepay / Adjustment]",
+      "project_id": "-",
+      "currency": "THB",
+      "billed_orig": 600.0,
+      "fx_rate": 1.0,
+      "ktc_thb": 600.0,
+      "dec_live_orig": null,
+      "notes": "KTC PKDNw7 (01/12) Inv 5750949673 (฿560.75 + VAT 7% ฿39.25)"
+    },
+    {
+      "billing_account_name": "ScoutOut-Reeracoen",
+      "billing_account_id": "01E22D-9B80F4-36865D",
+      "project_name": "Reeracoen-Prod",
+      "project_id": "reeracoen-prod",
+      "currency": "THB",
+      "billed_orig": 568.18,
+      "fx_rate": 1.0,
+      "ktc_thb": 568.18,
+      "dec_live_orig": 287.52,
+      "notes": "Inv 5766988145 (Nov 2026); excl. Inv 5772013857 (฿5.51)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "ScoutOut-Mang-Test",
+      "project_id": "scoutout-mang-test-e17bf",
+      "currency": "USD",
+      "billed_orig": 15.04,
+      "fx_rate": 34.7208,
+      "ktc_thb": 522.2,
+      "dec_live_orig": 9.39,
+      "notes": "Inv 5770541582 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "hr9 project",
+      "billing_account_id": "01748A-BC7EAA-C9722D",
+      "project_name": "hr9-v2-test",
+      "project_id": "hr9-v2-test",
+      "currency": "THB",
+      "billed_orig": 439.27,
+      "fx_rate": 1.0,
+      "ktc_thb": 439.27,
+      "dec_live_orig": 1685.94,
+      "notes": "Inv 5764338729 (Nov 23–30, incl. VAT 7%)"
+    },
+    {
+      "billing_account_name": "ScoutOut-CPF",
+      "billing_account_id": "016442-A8A901-DB2FDE",
+      "project_name": "CPF-Chatbot-Test",
+      "project_id": "cpf-chatbot-test",
+      "currency": "THB",
+      "billed_orig": 386.34,
+      "fx_rate": 1.0,
+      "ktc_thb": 386.34,
+      "dec_live_orig": 238.17,
+      "notes": "Inv 5767345726 (Nov 2026, -฿0.01 rounding)"
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "billing_account_id": "011C29-A633B9-8DEEFC",
+      "project_name": "starbucks-production",
+      "project_id": "starbuck-production-595ce",
+      "currency": "THB",
+      "billed_orig": 116.1,
+      "fx_rate": 1.0,
+      "ktc_thb": 116.1,
+      "dec_live_orig": 346.19,
+      "notes": "Inv 5771598757 (Nov 2026, incl. VAT 7%)"
+    },
+    {
+      "billing_account_name": "ScoutOut-CRC-Projects",
+      "billing_account_id": "0167FF-EA372B-E4ACDD",
+      "project_name": "CRC Recruit - Prod",
+      "project_id": "crc-recruit",
+      "currency": "THB",
+      "billed_orig": 45.09,
+      "fx_rate": 1.0,
+      "ktc_thb": 45.09,
+      "dec_live_orig": 22.05,
+      "notes": "Inv 5763680110 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut-CRC-Projects",
+      "billing_account_id": "0167FF-EA372B-E4ACDD",
+      "project_name": "Test CRC",
+      "project_id": "test-crc-45839",
+      "currency": "THB",
+      "billed_orig": 27.02,
+      "fx_rate": 1.0,
+      "ktc_thb": 27.02,
+      "dec_live_orig": 15.36,
+      "notes": "Inv 5763680110 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "Starbucks-Test",
+      "project_id": "starbucks-test-47f48",
+      "currency": "USD",
+      "billed_orig": 0.35,
+      "fx_rate": 34.7208,
+      "ktc_thb": 12.15,
+      "dec_live_orig": 0.21,
+      "notes": "Inv 5770541582 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut-Main",
+      "billing_account_id": "015E33-392022-DB419D",
+      "project_name": "scoutout-domain-host",
+      "project_id": "scoutout-domain-host",
+      "currency": "USD",
+      "billed_orig": 0.22,
+      "fx_rate": 34.7273,
+      "ktc_thb": 7.64,
+      "dec_live_orig": 0.14,
+      "notes": "Inv 5767905072 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "ScoutOut-JobNOW-MiniPro-Test",
+      "project_id": "scoutout-miniprofile-test",
+      "currency": "USD",
+      "billed_orig": 0.15,
+      "fx_rate": 34.7208,
+      "ktc_thb": 5.21,
+      "dec_live_orig": 0.09,
+      "notes": "Inv 5770541582 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "billing_account_id": "011C29-A633B9-8DEEFC",
+      "project_name": "line-horoscope",
+      "project_id": "line-horoscope",
+      "currency": "THB",
+      "billed_orig": 2.25,
+      "fx_rate": 1.0,
+      "ktc_thb": 2.25,
+      "dec_live_orig": 0.06,
+      "notes": "Inv 5771598757 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut-JobNOW",
+      "billing_account_id": "01CA27-071FEF-A90B65",
+      "project_name": "ScoutOut-JobNOW-MiniPro-Prod",
+      "project_id": "scoutout-jobnow-chatbot-spdhxm",
+      "currency": "USD",
+      "billed_orig": 0.06,
+      "fx_rate": 34.6667,
+      "ktc_thb": 2.08,
+      "dec_live_orig": 0.04,
+      "notes": "Inv 5771657998 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "JobNow Chatbot",
+      "project_id": "jobnow-chatbot",
+      "currency": "USD",
+      "billed_orig": 0.06,
+      "fx_rate": 34.7208,
+      "ktc_thb": 2.08,
+      "dec_live_orig": 0.04,
+      "notes": "Inv 5770541582 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "Firebase Payment",
+      "billing_account_id": "011C29-A633B9-8DEEFC",
+      "project_name": "starbucks-phaona",
+      "project_id": "starbucks-phaona",
+      "currency": "THB",
+      "billed_orig": 0.53,
+      "fx_rate": 1.0,
+      "ktc_thb": 0.53,
+      "dec_live_orig": 0.0,
+      "notes": "Inv 5771598757 (Nov 2026)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "Dentistry (Active in Dec)",
+      "project_id": "dentistry-f20ac",
+      "currency": "USD",
+      "billed_orig": 0.0,
+      "fx_rate": 34.7208,
+      "ktc_thb": 0.0,
+      "dec_live_orig": 2.48,
+      "notes": "No Nov spend; active in Dec 2026 ($2.48)"
+    },
+    {
+      "billing_account_name": "hr9 project",
+      "billing_account_id": "01748A-BC7EAA-C9722D",
+      "project_name": "Jobhack-v2 (Active in Dec)",
+      "project_id": "jobhack-v2",
+      "currency": "THB",
+      "billed_orig": 0.0,
+      "fx_rate": 1.0,
+      "ktc_thb": 0.0,
+      "dec_live_orig": 0.12,
+      "notes": "No Nov spend; active in Dec 2026 (฿0.12)"
+    },
+    {
+      "billing_account_name": "ScoutOut MVP Billing",
+      "billing_account_id": "018BC6-ABC592-05B7FA",
+      "project_name": "[Courtesy Credit - AI Studio]",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": -20.01,
+      "fx_rate": 34.7208,
+      "ktc_thb": -694.76,
+      "dec_live_orig": null,
+      "notes": "Inv 5770541582 AI Studio prepay incentive credit (-$20.00 + -$0.01 rounding)"
+    }
+  ],
+  "ktc_non_gcp": [
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "Google One",
+      "project_id": "-",
+      "currency": "THB",
+      "billed_orig": 3500.0,
+      "fx_rate": 1.0,
+      "ktc_thb": 3500.0,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 1 charge(s) billed in THB (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "OpenRouter API",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 98.6,
+      "fx_rate": 34.7713,
+      "ktc_thb": 3428.45,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 17 charge(s) totaling $98.60 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "OpenAI API",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 90.07,
+      "fx_rate": 34.7275,
+      "ktc_thb": 3127.91,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 6 charge(s) totaling $90.07 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "Cursor (IDE & Usage)",
+      "project_id": "-",
+      "currency": "THB",
+      "billed_orig": 2718.3,
+      "fx_rate": 1.0,
+      "ktc_thb": 2718.3,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 2 charge(s) — Cursor IDE ฿2,024.37 + Usage $20.00 (฿693.93)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "Anthropic API",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 67.05,
+      "fx_rate": 34.7172,
+      "ktc_thb": 2327.79,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 6 charge(s) totaling $67.05 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "Figma",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 42.8,
+      "fx_rate": 34.7717,
+      "ktc_thb": 1488.23,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 1 charge(s) totaling $42.80 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "Atlassian",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 32.1,
+      "fx_rate": 34.7308,
+      "ktc_thb": 1114.86,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 1 charge(s) totaling $32.10 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "Sentry",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 29.0,
+      "fx_rate": 34.7717,
+      "ktc_thb": 1008.38,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 1 charge(s) totaling $29.00 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "Imgix",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 25.0,
+      "fx_rate": 34.7208,
+      "ktc_thb": 868.02,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 1 charge(s) totaling $25.00 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "GitHub",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 24.0,
+      "fx_rate": 34.78,
+      "ktc_thb": 834.72,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 1 charge(s) totaling $24.00 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "OpenAI ChatGPT Sub",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 21.4,
+      "fx_rate": 34.7411,
+      "ktc_thb": 743.46,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 1 charge(s) totaling $21.40 (see 'Non-GCP Details' sheet)"
+    },
+    {
+      "billing_account_name": "Non-GCP",
+      "billing_account_id": "-",
+      "project_name": "Anthropic Claude Sub",
+      "project_id": "-",
+      "currency": "USD",
+      "billed_orig": 21.4,
+      "fx_rate": 34.6701,
+      "ktc_thb": 741.94,
+      "dec_live_orig": null,
+      "notes": "Non-GCP: 1 charge(s) totaling $21.40 (see 'Non-GCP Details' sheet)"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import {
   BarChart3,
   LogOut,
   FileSpreadsheet,
+  Sparkles,
 } from 'lucide-react';
 import { auth, logout } from './firebase';
 import LoginScreen from './components/LoginScreen';
@@ -35,6 +36,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
   const [dataMode, setDataMode] = useState('hybrid');
   const [data, setData] = useState(null);
+  const [tagsByAccount, setTagsByAccount] = useState({});
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [exportingExcel, setExportingExcel] = useState(false);
@@ -72,11 +74,19 @@ export default function App() {
           ...(forceRefresh ? { refresh: '1' } : {}),
         });
 
-        const res = await fetch(`/api/billing?${params.toString()}`, {
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-          },
-        });
+        const [res, tagsRes] = await Promise.all([
+          fetch(`/api/billing?${params.toString()}`, {
+            headers: { Authorization: `Bearer ${idToken}` },
+          }),
+          fetch('/api/accounts/tags', {
+            headers: { Authorization: `Bearer ${idToken}` },
+          }).catch(() => null),
+        ]);
+
+        if (tagsRes && tagsRes.ok) {
+          const tagsJson = await tagsRes.json().catch(() => null);
+          if (tagsJson?.tagsByAccount) setTagsByAccount(tagsJson.tagsByAccount);
+        }
 
         if (res.status === 401 || res.status === 403) {
           const body = await res.json().catch(() => ({}));
@@ -155,6 +165,74 @@ export default function App() {
     list.sort((a, b) => b.est_thb - a.est_thb);
     return list[0] || null;
   }, [data, dataMode]);
+
+  // Next Month Estimate: latest 3 completed full days run-rate minus very recent optimizations (last 2 days not yet fully reflected in BQ)
+  const nextMonthForecast = useMemo(() => {
+    if (!data?.comparison?.daily_compare?.length) return null;
+    const pts = data.comparison.daily_compare;
+    const nonZero = pts.filter((p) => p.current_thb > 0);
+    if (nonZero.length < 2) return null;
+
+    const last = nonZero[nonZero.length - 1];
+    const prev = nonZero[nonZero.length - 2];
+    const completed =
+      last.current_thb < prev.current_thb * 0.6 ? nonZero.slice(0, -1) : nonZero;
+    if (completed.length === 0) return null;
+
+    // Latest 3 completed full days (reflects optimizations already live in BQ)
+    const recentWindow = completed.slice(-3);
+    const rawDailyAvg =
+      recentWindow.reduce((s, p) => s + p.current_thb, 0) / recentWindow.length;
+
+    // Next calendar month info
+    const y = Number(data.month.slice(0, 4));
+    const m = Number(data.month.slice(4, 6));
+    const nextDate = new Date(y, m, 1);
+    const nextMonthCode = `${nextDate.getFullYear()}${String(nextDate.getMonth() + 1).padStart(2, '0')}`;
+    const daysInNextMonth = new Date(nextDate.getFullYear(), nextDate.getMonth() + 1, 0).getDate();
+
+    // Only subtract brand-new optimizations (last 2 days) not yet fully reflected in the 3-day BQ window (avoids double-counting older opts)
+    const cutoffRecentDate = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    let pendingOptMonthlyThb = 0;
+    let pendingOptCount = 0;
+    for (const list of Object.values(tagsByAccount || {})) {
+      for (const t of list || []) {
+        if (t.date && t.date >= cutoffRecentDate && Number(t.savedThb) > 0) {
+          pendingOptMonthlyThb += Number(t.savedThb);
+          pendingOptCount += 1;
+        }
+      }
+    }
+
+    const pendingOptDailyThb = pendingOptMonthlyThb / daysInNextMonth;
+    const estDailyThb = Math.max(0, Math.round((rawDailyAvg - pendingOptDailyThb) * 100) / 100);
+    const estMonthlyThb = Math.round(estDailyThb * daysInNextMonth * 100) / 100;
+
+    // Compare against current month's full completed-days pace
+    const curAvgDaily =
+      completed.reduce((s, p) => s + p.current_thb, 0) / Math.max(1, completed.length);
+    const curProjectedMonthly = Math.round(curAvgDaily * daysInNextMonth * 100) / 100;
+    const diffPct =
+      curProjectedMonthly > 0
+        ? Math.round(((estMonthlyThb - curProjectedMonthly) / curProjectedMonthly) * 1000) / 10
+        : null;
+
+    return {
+      nextMonthCode,
+      nextMonthLabel: formatMonthLabel(nextMonthCode),
+      daysInNextMonth,
+      windowDays: recentWindow.length,
+      rawDailyAvg: Math.round(rawDailyAvg * 100) / 100,
+      pendingOptMonthlyThb: Math.round(pendingOptMonthlyThb * 100) / 100,
+      pendingOptCount,
+      estDailyThb,
+      estMonthlyThb,
+      curProjectedMonthly,
+      diffPct,
+    };
+  }, [data, tagsByAccount]);
 
   if (!authReady) {
     return (
@@ -328,7 +406,7 @@ export default function App() {
           data && (
             <>
               {/* KPI Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                 <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
                   <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                     <span>
@@ -364,6 +442,48 @@ export default function App() {
                       </span>
                     )}
                   </div>
+                </div>
+
+                {/* Next Month Estimate Total Cost */}
+                <div className="bg-gradient-to-br from-emerald-50/70 to-white rounded-2xl border border-emerald-200/90 shadow-sm p-5">
+                  <div className="flex items-center justify-between text-emerald-800 text-xs font-semibold">
+                    <span>
+                      Next Month Est. ({nextMonthForecast ? nextMonthForecast.nextMonthLabel : '—'})
+                    </span>
+                    <Sparkles className="w-4 h-4 text-emerald-600" />
+                  </div>
+                  {nextMonthForecast ? (
+                    <>
+                      <div className="mt-2 text-2xl font-bold font-mono text-emerald-950">
+                        {formatThb(nextMonthForecast.estMonthlyThb)}
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
+                        <span className="font-mono">
+                          ~{formatThb(nextMonthForecast.estDailyThb)}/day
+                        </span>
+                        {nextMonthForecast.diffPct !== null && (
+                          <span
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded-md font-semibold text-[11px] ${
+                              nextMonthForecast.diffPct <= 0
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-rose-100 text-rose-700'
+                            }`}
+                          >
+                            {nextMonthForecast.diffPct <= 0 ? '▼' : '▲'}{' '}
+                            {nextMonthForecast.diffPct > 0 ? '+' : ''}
+                            {nextMonthForecast.diffPct.toFixed(1)}% vs {formatMonthLabel(month)} pace
+                          </span>
+                        )}
+                      </div>
+                      {nextMonthForecast.pendingOptMonthlyThb > 0 && (
+                        <div className="mt-1 text-[11px] text-emerald-700">
+                          Incl. recent opts (-{formatThb(nextMonthForecast.pendingOptMonthlyThb)}/mo)
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div className="mt-2 text-sm text-slate-400">Insufficient data</div>
+                  )}
                 </div>
 
                 <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
@@ -474,11 +594,19 @@ export default function App() {
                 <OverviewTab
                   data={data}
                   dataMode={dataMode}
+                  nextMonthForecast={nextMonthForecast}
                   onExportExcel={handleExportBillingExcel}
                   exportingExcel={exportingExcel}
                 />
               )}
-              {activeTab === 'accounts' && <AccountsTab data={data} />}
+              {activeTab === 'accounts' && (
+                <AccountsTab
+                  data={data}
+                  user={user}
+                  initialTagsByAccount={tagsByAccount}
+                  onTagsUpdated={setTagsByAccount}
+                />
+              )}
               {activeTab === 'ktc' && <KtcTab user={user} defaultMonth={month} />}
             </>
           )

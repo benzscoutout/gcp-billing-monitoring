@@ -37,16 +37,32 @@ const BAR_COLORS = [
   '#64748b',
 ];
 
-export default function OverviewTab({ data, dataMode, onExportExcel, exportingExcel }) {
+export default function OverviewTab({
+  data,
+  dataMode,
+  nextMonthForecast,
+  onExportExcel,
+  exportingExcel,
+}) {
   const [search, setSearch] = useState('');
   const [accountFilter, setAccountFilter] = useState('ALL');
   const [sortBy, setSortBy] = useState('est_thb');
   const [sortDir, setSortDir] = useState('desc');
   const [expandedKey, setExpandedKey] = useState(null);
   const [comparePrev, setComparePrev] = useState(true);
+  const [showNextEst, setShowNextEst] = useState(true);
 
   const hasPrevData = Boolean(data.comparison?.has_prev_data);
   const showCompare = comparePrev && hasPrevData;
+
+  const compareChartData = useMemo(() => {
+    const pts = data.comparison?.daily_compare || [];
+    if (!nextMonthForecast) return pts;
+    return pts.map((p) => ({
+      ...p,
+      next_est_thb: nextMonthForecast.estDailyThb,
+    }));
+  }, [data.comparison, nextMonthForecast]);
 
   const combinedProjects = useMemo(() => {
     const base =
@@ -88,6 +104,18 @@ export default function OverviewTab({ data, dataMode, onExportExcel, exportingEx
     [filteredProjects]
   );
 
+  const filteredPrevTotalThb = useMemo(
+    () => filteredProjects.reduce((s, p) => s + (Number(p.prev_est_thb) || 0), 0),
+    [filteredProjects]
+  );
+
+  const filteredSharePct = useMemo(
+    () =>
+      Math.round(filteredProjects.reduce((s, p) => s + (Number(p.computed_share) || 0), 0) * 10) /
+      10,
+    [filteredProjects]
+  );
+
   const accountNames = useMemo(() => {
     const set = new Set(combinedProjects.map((p) => p.billing_account_name));
     return Array.from(set).sort();
@@ -117,13 +145,41 @@ export default function OverviewTab({ data, dataMode, onExportExcel, exportingEx
                   ? `Daily Spend Comparison (${formatMonthLabel(data.month)} vs ${formatMonthLabel(data.comparison.prev_month)} • ${data.comparison.period_label})`
                   : 'Daily Spend Trend (Live BigQuery)'}
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                {showCompare
-                  ? `Same-period comparison: ${formatThb(data.comparison.current_total_thb)} vs ${formatThb(data.comparison.prev_total_thb)} (${data.comparison.diff_thb >= 0 ? '+' : ''}${formatThb(data.comparison.diff_thb)})`
-                  : `Net daily cost in THB across ${data.totals.ready_count} live BigQuery export${data.totals.ready_count === 1 ? '' : 's'} (Asia/Bangkok)`}
+              <p className="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>
+                  {showCompare
+                    ? `Same-period comparison: ${formatThb(data.comparison.current_total_thb)} vs ${formatThb(data.comparison.prev_total_thb)} (${data.comparison.diff_thb >= 0 ? '+' : ''}${formatThb(data.comparison.diff_thb)})`
+                    : `Net daily cost in THB across ${data.totals.ready_count} live BigQuery export${data.totals.ready_count === 1 ? '' : 's'} (Asia/Bangkok)`}
+                </span>
+                {showNextEst && nextMonthForecast && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+                    Est. {nextMonthForecast.nextMonthLabel}: ~{formatThb(nextMonthForecast.estMonthlyThb)}/mo
+                    <span className="font-normal text-emerald-600">
+                      ({formatThb(nextMonthForecast.estDailyThb)}/day
+                      {nextMonthForecast.diffPct !== null
+                        ? `, ${nextMonthForecast.diffPct > 0 ? '+' : ''}${nextMonthForecast.diffPct.toFixed(1)}%`
+                        : ''}
+                      )
+                    </span>
+                  </span>
+                )}
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {nextMonthForecast && (
+                <button
+                  onClick={() => setShowNextEst((v) => !v)}
+                  className={`text-xs font-medium px-2.5 py-1 rounded-full border transition ${
+                    showNextEst
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {showNextEst
+                    ? `Est. ${nextMonthForecast.nextMonthLabel}`
+                    : `Show Est. ${nextMonthForecast.nextMonthLabel}`}
+                </button>
+              )}
               {hasPrevData && (
                 <button
                   onClick={() => setComparePrev((v) => !v)}
@@ -143,11 +199,11 @@ export default function OverviewTab({ data, dataMode, onExportExcel, exportingEx
             </div>
           </div>
 
-          {showCompare && data.comparison?.daily_compare?.length > 0 ? (
+          {showCompare && compareChartData.length > 0 ? (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart
-                  data={data.comparison.daily_compare}
+                  data={compareChartData}
                   margin={{ top: 8, right: 12, left: 4, bottom: 0 }}
                 >
                   <defs>
@@ -197,6 +253,17 @@ export default function OverviewTab({ data, dataMode, onExportExcel, exportingEx
                     strokeDasharray="5 4"
                     dot={false}
                   />
+                  {showNextEst && nextMonthForecast && (
+                    <Line
+                      type="monotone"
+                      dataKey="next_est_thb"
+                      name={`Est. ${nextMonthForecast.nextMonthLabel} (~${formatThb(nextMonthForecast.estMonthlyThb)}/mo)`}
+                      stroke="#10b981"
+                      strokeWidth={2.2}
+                      strokeDasharray="6 3"
+                      dot={false}
+                    />
+                  )}
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -332,7 +399,11 @@ export default function OverviewTab({ data, dataMode, onExportExcel, exportingEx
             <select
               value={accountFilter}
               onChange={(e) => setAccountFilter(e.target.value)}
-              className="text-sm border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className={`text-sm border rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 ${
+                accountFilter !== 'ALL'
+                  ? 'border-indigo-400 bg-indigo-50 text-indigo-800 font-medium'
+                  : 'border-slate-200 bg-white text-slate-700'
+              }`}
             >
               <option value="ALL">All Billing Accounts</option>
               {accountNames.map((name) => (
@@ -532,10 +603,12 @@ export default function OverviewTab({ data, dataMode, onExportExcel, exportingEx
                   </td>
                   {hasPrevData && (
                     <td className="py-3 px-4 text-right text-xs font-mono text-slate-500">
-                      prev {formatThb(data.comparison.prev_total_thb)}
+                      prev {formatThb(filteredPrevTotalThb)}
                     </td>
                   )}
-                  <td className="py-3 px-4 text-right text-xs text-slate-500">100.0%</td>
+                  <td className="py-3 px-4 text-right text-xs text-slate-500">
+                    {filteredSharePct.toFixed(1)}%
+                  </td>
                 </tr>
               </tfoot>
             )}

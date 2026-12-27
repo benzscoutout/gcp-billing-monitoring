@@ -385,6 +385,84 @@ app.get('/api/snapshot', requireGoogleAuth, (_req, res) => {
   res.json(snapshotData);
 });
 
+const DEFAULT_ACCOUNT_TAGS = {
+  '011C29-A633B9-8DEEFC': [
+    {
+      id: 'opt_gsb_20261221',
+      label: 'gsb-project-prod: ปิด Billing',
+      detail: 'ลบ Cloud Armor 4 ตัว + Static IP + ปิด Firestore Backup + Disable Billing',
+      savedThb: 1200,
+      date: '2026-12-21',
+      createdBy: 'benz@scoutout.net',
+    },
+  ],
+};
+
+app.get('/api/accounts/tags', requireGoogleAuth, async (_req, res) => {
+  try {
+    const file = ktcBucket.file('config/account-tags.json');
+    const [exists] = await file.exists();
+    if (!exists) {
+      return res.json({ tagsByAccount: DEFAULT_ACCOUNT_TAGS });
+    }
+    const [buf] = await file.download();
+    const parsed = JSON.parse(buf.toString('utf8'));
+    return res.json({
+      tagsByAccount:
+        parsed && typeof parsed.tagsByAccount === 'object' && parsed.tagsByAccount !== null
+          ? parsed.tagsByAccount
+          : DEFAULT_ACCOUNT_TAGS,
+    });
+  } catch (err) {
+    console.error('Error loading account tags:', err);
+    return res.status(500).json({ error: 'Failed to load optimization tags' });
+  }
+});
+
+app.put('/api/accounts/tags', requireGoogleAuth, async (req, res) => {
+  try {
+    const raw = req.body?.tagsByAccount;
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return res.status(400).json({ error: 'Invalid tagsByAccount payload.' });
+    }
+
+    const sanitized = {};
+    for (const [accId, list] of Object.entries(raw)) {
+      if (!BILLING_ACCOUNT_MAP[accId] || !Array.isArray(list)) continue;
+      sanitized[accId] = list
+        .slice(0, 30)
+        .map((t) => ({
+          id: String(t.id || '').trim().slice(0, 64) || `opt_${Date.now()}`,
+          label: String(t.label || '').trim().slice(0, 100),
+          detail: String(t.detail || '').trim().slice(0, 240),
+          savedThb: Number.isFinite(Number(t.savedThb)) && Number(t.savedThb) > 0
+            ? Math.round(Number(t.savedThb) * 100) / 100
+            : 0,
+          date: String(t.date || new Date().toISOString().slice(0, 10)).slice(0, 20),
+          createdBy: String(t.createdBy || req.user.email).slice(0, 100),
+        }))
+        .filter((t) => t.label.length > 0);
+    }
+
+    const record = {
+      tagsByAccount: sanitized,
+      updatedAt: new Date().toISOString(),
+      updatedBy: req.user.email,
+    };
+
+    const file = ktcBucket.file('config/account-tags.json');
+    await file.save(JSON.stringify(record, null, 2), {
+      contentType: 'application/json',
+      resumable: false,
+    });
+
+    return res.json({ tagsByAccount: sanitized });
+  } catch (err) {
+    console.error('Error saving account tags:', err);
+    return res.status(500).json({ error: 'Failed to save optimization tags' });
+  }
+});
+
 app.get('/api/ktc/groups', requireGoogleAuth, async (_req, res) => {
   try {
     const file = ktcBucket.file('config/groups.json');
@@ -646,12 +724,23 @@ async function getBillingPayload(rawMonth, fx, forceRefresh = false) {
       cutoffInfo.prevCutoffDate
     );
 
-  // Build previous month same-period project map
+  // Build previous month same-period project & account maps
   const prevProjMap = new Map();
+  const prevAccOrigMap = new Map();
+  const prevAccThbMap = new Map();
   for (const r of prevProjectRows) {
     const key = `${r.billing_account_id}:${r.project_id}`;
-    const thb = toThb(r.net_cost, r.currency, fx);
+    const orig = Number(r.net_cost) || 0;
+    const thb = toThb(orig, r.currency, fx);
     prevProjMap.set(key, Math.round(((prevProjMap.get(key) || 0) + thb) * 100) / 100);
+    prevAccOrigMap.set(
+      r.billing_account_id,
+      Math.round(((prevAccOrigMap.get(r.billing_account_id) || 0) + orig) * 100) / 100
+    );
+    prevAccThbMap.set(
+      r.billing_account_id,
+      Math.round(((prevAccThbMap.get(r.billing_account_id) || 0) + thb) * 100) / 100
+    );
   }
   const prevTotalThb =
     Math.round(Array.from(prevProjMap.values()).reduce((s, v) => s + v, 0) * 100) / 100;
@@ -813,6 +902,15 @@ async function getBillingPayload(rawMonth, fx, forceRefresh = false) {
     const budgetUsagePct =
       acc.monthlyBudget > 0 ? Math.round((effectiveOrig / acc.monthlyBudget) * 1000) / 10 : 0;
 
+    const prevNetOrig = prevAccOrigMap.has(acc.id) ? prevAccOrigMap.get(acc.id) : null;
+    const prevNetThb = prevAccThbMap.has(acc.id) ? prevAccThbMap.get(acc.id) : null;
+    const momDiffThb =
+      prevNetThb !== null ? Math.round((effectiveThb - prevNetThb) * 100) / 100 : null;
+    const momDiffPct =
+      prevNetThb !== null && prevNetThb > 0
+        ? Math.round(((effectiveThb - prevNetThb) / prevNetThb) * 1000) / 10
+        : null;
+
     return {
       id: acc.id,
       name: acc.name,
@@ -825,6 +923,10 @@ async function getBillingPayload(rawMonth, fx, forceRefresh = false) {
       bqError: acc.bqError,
       liveNetOrig,
       liveNetThb,
+      prevNetOrig,
+      prevNetThb,
+      momDiffThb,
+      momDiffPct,
       projectCount: accProjects.length,
       snapshotDecOrig: snap?.dec_live_orig ?? null,
       snapshotDecThb: snap ? Math.round(toThb(snap.dec_live_orig, acc.currency, fx) * 100) / 100 : null,
